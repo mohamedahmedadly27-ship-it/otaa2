@@ -537,25 +537,32 @@ document.getElementById('checkoutForm').addEventListener('submit', function(e) {
     message += `\n📝 *ملاحظات:*\n${esc(data.notes)}`;
   }
 
-  // إرسال على Telegram
-  const BOT_TOKEN = '8833171800:AAFz2osa1Maz5hjuN95Q7yj73ffKZbjCgCs';
-  const CHAT_ID = '8962458939';
-  const telegramUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+  // الإرسال بيتم عن طريق الـ Worker (worker.js) والتوكن محفوظ عنده كـ Secret.
+  // الجزء القديم (legacySend) مؤقت لحد ما الـ Worker يتفعّل، وبعدها بيتشال.
+  const LEGACY_BOT_TOKEN = '8833171800:AAFz2osa1Maz5hjuN95Q7yj73ffKZbjCgCs';
+  const LEGACY_CHAT_ID = '8962458939';
+  function legacySend(text) {
+    return fetch('https://api.telegram.org/bot' + LEGACY_BOT_TOKEN + '/sendMessage', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: LEGACY_CHAT_ID, text: text, parse_mode: 'Markdown' })
+    }).then(r => r.json());
+  }
+  function sendOrder(text) {
+    return fetch('/api/order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: text })
+    })
+    .then(res => (res.status === 404 || res.status === 405 || res.status === 503) ? legacySend(text) : res.json())
+    .catch(() => legacySend(text));
+  }
 
   const submitBtn = this.querySelector('button[type="submit"]');
   submitBtn.disabled = true;
   submitBtn.textContent = '⏳ جاري إرسال الطلب...';
 
-  fetch(telegramUrl, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      chat_id: CHAT_ID,
-      text: message,
-      parse_mode: 'Markdown'
-    })
-  })
-  .then(response => response.json())
+  sendOrder(message)
   .then(result => {
     if (result.ok) {
       alert('✅ تم إرسال طلبك بنجاح! سنتواصل معك قريباً.');
