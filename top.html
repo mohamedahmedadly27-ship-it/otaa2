@@ -6,6 +6,7 @@
 <title>توب حريمي المتكامل | CORSET FASHION Plus</title>
 <meta name="description" content="توب شد للصدر والظهر بحمالات وإغلاق أمامي بالكالوين، بيدي مسكة ودعم للجزء العلوي من الجسم ويتركب بسهولة فوق شورت عادي.">
 <link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3MM8K8JDG9"></script>
 <script>
@@ -293,6 +294,9 @@ document.getElementById('addToCart').addEventListener('click', function() {
 
 displayColors();
 displaySizes();
+// لو فيه اختيار واحد بس (لون أو مقاس) يتحدد تلقائيًا
+if (productData.colors.length === 1) document.querySelector('#colorOptions .variant-btn').click();
+if (productData.sizes.length === 1) document.querySelector('#sizeOptions .variant-btn').click();
 </script>
 
 <style>

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>إتمام الطلب | CORSET FASHION Plus</title>
 <link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
 <style>
 .checkout-container {
   max-width: 1200px;
@@ -270,11 +271,11 @@ src="https://www.facebook.com/tr?id=1414229307578927&ev=PageView&noscript=1"
         <h3>بيانات العميل</h3>
         <div class="form-group">
           <label>الاسم بالكامل *</label>
-          <input type="text" name="fullName" required placeholder="أدخلي اسمك الكامل">
+          <input type="text" name="fullName" required placeholder="أدخلي اسمك الكامل" autocomplete="name">
         </div>
         <div class="form-group">
           <label>رقم الموبايل *</label>
-          <input type="tel" name="phone" required placeholder="01xxxxxxxxx">
+          <input type="tel" name="phone" required placeholder="01xxxxxxxxx" inputmode="numeric" maxlength="11" pattern="01[0-9]{9}" title="اكتبي رقم موبايل من 11 رقم يبدأ بـ 01" autocomplete="tel">
         </div>
       </div>
 
@@ -500,22 +501,25 @@ document.getElementById('checkoutForm').addEventListener('submit', function(e) {
   const formData = new FormData(this);
   const data = Object.fromEntries(formData);
 
+  // تهريب الرموز الخاصة في Markdown عشان أي رمز في العنوان أو الاسم ميوقفش إرسال الطلب
+  const esc = s => String(s == null ? '' : s).replace(/([_*`\[\]])/g, '\\$1');
+
   // بناء رسالة واتساب
   let message = '🛍️ *طلب جديد من CORSET FASHION Plus*\n\n';
 
   message += '👤 *بيانات العميل:*\n';
-  message += `الاسم: ${data.fullName}\n`;
-  message += `الموبايل: ${data.phone}\n\n`;
+  message += `الاسم: ${esc(data.fullName)}\n`;
+  message += `الموبايل: ${esc(data.phone)}\n\n`;
 
   message += '📍 *عنوان الشحن:*\n';
-  message += `المحافظة: ${data.governorate}\n`;
-  message += `العنوان: ${data.address}\n\n`;
+  message += `المحافظة: ${esc(data.governorate)}\n`;
+  message += `العنوان: ${esc(data.address)}\n\n`;
 
   message += '🛒 *تفاصيل الطلب:*\n';
   cart.forEach(item => {
     const product = products[item.id];
-    message += `• ${product.name}\n`;
-    message += `  اللون: ${item.color} | المقاس: ${item.size}\n`;
+    message += `• ${esc(product.name)}\n`;
+    message += `  اللون: ${esc(item.color)} | المقاس: ${esc(item.size)}\n`;
     message += `  الكمية: ${item.qty} × ${product.price} = ${product.price * item.qty} جنيه\n\n`;
   });
 
@@ -530,7 +534,7 @@ document.getElementById('checkoutForm').addEventListener('submit', function(e) {
   message += `💳 *طريقة الدفع:* ${paymentMethods[data.paymentMethod]}\n`;
 
   if (data.notes) {
-    message += `\n📝 *ملاحظات:*\n${data.notes}`;
+    message += `\n📝 *ملاحظات:*\n${esc(data.notes)}`;
   }
 
   // إرسال على Telegram

@@ -6,6 +6,7 @@
 <title>شورت عادي الكامل | CORSET FASHION Plus</title>
 <meta name="description" content="شورت شد عالي الخصر بحمالات قابلة للتعديل وإغلاق أمامي بالكالوين، يشد منطقة البطن والخصر والفخذين في قطعة واحدة، وهو القط">
 <link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3MM8K8JDG9"></script>
 <script>
@@ -308,6 +309,9 @@ document.getElementById('addToCart').addEventListener('click', function() {
 // تحميل الخيارات عند فتح الصفحة
 displayColors();
 displaySizes();
+// لو فيه اختيار واحد بس (لون أو مقاس) يتحدد تلقائيًا
+if (productData.colors.length === 1) document.querySelector('#colorOptions .variant-btn').click();
+if (productData.sizes.length === 1) document.querySelector('#sizeOptions .variant-btn').click();
 </script>
 
 <style>

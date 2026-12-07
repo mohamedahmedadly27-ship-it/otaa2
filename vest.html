@@ -6,6 +6,7 @@
 <title>مشد شورت بكورسيه | CORSET FASHION Plus</title>
 <meta name="description" content="مشد شورت بكورسيه متكامل بتصميم قوي، يوفر شد قوي للبطن والخصر مع راحة طوال اليوم.">
 <link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3MM8K8JDG9"></script>
 <script>
@@ -292,6 +293,9 @@ document.getElementById('addToCart').addEventListener('click', function() {
 
 displayColors();
 displaySizes();
+// لو فيه اختيار واحد بس (لون أو مقاس) يتحدد تلقائيًا
+if (productData.colors.length === 1) document.querySelector('#colorOptions .variant-btn').click();
+if (productData.sizes.length === 1) document.querySelector('#sizeOptions .variant-btn').click();
 </script>
 
 <style>
