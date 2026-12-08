@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>تسجيل أوردر | CORSET FASHION Plus</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.t-wrap{max-width:760px;margin:0 auto;padding:28px 16px 60px;}
+.t-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:22px;}
+.t-top .brand-en{font-size:22px;font-weight:600;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;}
+.t-who{font-size:14px;color:var(--ink-2);display:flex;align-items:center;gap:12px;}
+.t-link{background:none;border:1px solid var(--line);color:var(--ink-2);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;}
+.t-card{background:linear-gradient(180deg,#25272D,#1B1D21);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px;}
+.t-card h2{font-size:19px;margin-bottom:14px;color:var(--ink);}
+.t-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.t-grid .full{grid-column:1/-1;}
+.t-grid>div{min-width:0;}
+.t-grid label{display:block;font-size:13.5px;color:var(--ink-2);margin-bottom:5px;}
+.t-grid input,.t-grid select,.t-grid textarea{width:100%;padding:11px;border:1px solid var(--line);font-size:14.5px;font-family:inherit;}
+.t-grid textarea{min-height:70px;resize:vertical;}
+.line{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:rgba(255,255,255,.02);}
+.line-grid{display:grid;grid-template-columns:2fr 1fr 80px 100px;gap:10px;align-items:end;}
+.line-grid>div{min-width:0;}
+.line-grid label{display:block;font-size:12.5px;color:var(--ink-2);margin-bottom:4px;}
+.line-grid input,.line-grid select{width:100%;padding:10px;border:1px solid var(--line);font-size:14px;font-family:inherit;}
+.line-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13.5px;color:var(--ink-2);}
+.line-foot b{color:var(--bronze);font-weight:600;}
+.rm{background:none;border:none;color:#e57373;cursor:pointer;font-size:13px;padding:4px 0;}
+.add{background:none;border:1px dashed rgba(228,180,60,.55);color:var(--bronze);border-radius:10px;padding:10px;width:100%;cursor:pointer;font-size:14.5px;font-family:inherit;}
+.sum{display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:600;margin:6px 0 16px;}
+.sum span:last-child{color:var(--bronze);font-size:22px;}
+.t-submit{width:100%;padding:15px;font-size:16px;font-weight:700;border:none;border-radius:999px;background:var(--gold-grad);color:#14151A;cursor:pointer;font-family:inherit;}
+.t-submit:disabled{opacity:.6;cursor:wait;}
+.t-msg{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:14.5px;display:none;}
+.t-msg.ok{display:block;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.5);}
+.t-msg.warn{display:block;background:rgba(228,180,60,.12);border:1px solid rgba(228,180,60,.5);}
+.t-msg.err{display:block;background:rgba(229,115,115,.12);border:1px solid rgba(229,115,115,.5);}
+#login{max-width:420px;margin:60px auto 0;}
+#login input{width:100%;padding:13px;border:1px solid var(--line);font-size:16px;text-align:center;letter-spacing:3px;margin-bottom:12px;font-family:inherit;}
+@media(max-width:600px){
+  .t-grid{grid-template-columns:1fr;}
+  .line-grid{grid-template-columns:1fr 1fr;}
+  .line-grid .p{grid-column:1/-1;}
+}
+</style>
+</head>
+<body>
+<div class="t-wrap">
+  <div class="t-top">
+    <span class="brand-en">CORSET FASHION</span>
+    <div class="t-who" id="who" hidden><span id="whoName"></span><button type="button" class="t-link" id="logout">خروج</button></div>
+  </div>
+
+  <!-- login -->
+  <div id="login" class="t-card">
+    <h2>تسجيل الأوردرات</h2>
+    <p style="color:var(--ink-2);font-size:14px;margin-bottom:14px;">اكتبي كود الدخول الخاص بيكي.</p>
+    <input id="code" type="password" inputmode="numeric" autocomplete="off" placeholder="الكود">
+    <button type="button" class="t-submit" id="loginBtn">دخول</button>
+    <div class="t-msg" id="loginMsg"></div>
+  </div>
+
+  <!-- order form -->
+  <form id="order" hidden novalidate>
+    <div class="t-card">
+      <h2>بيانات العميلة</h2>
+      <div class="t-grid">
+        <div><label for="name">الاسم *</label><input id="name" autocomplete="off"></div>
+        <div><label for="phone">رقم الموبايل *</label><input id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx" autocomplete="off"></div>
+        <div><label for="gov">المحافظة *</label><select id="gov"></select></div>
+        <div><label for="fb">اسم الفيس</label><input id="fb" autocomplete="off"></div>
+        <div class="full"><label for="addr">العنوان بالتفصيل *</label><textarea id="addr"></textarea></div>
+        <div class="full"><label for="notes">ملاحظات</label><input id="notes" autocomplete="off"></div>
+      </div>
+    </div>
+
+    <div class="t-card">
+      <h2>المنتجات</h2>
+      <div id="lines"></div>
+      <button type="button" class="add" id="addLine">+ إضافة منتج تاني</button>
+    </div>
+
+    <div class="t-card">
+      <div class="t-grid">
+        <div><label for="ship">الشحن (جنيه)</label><input id="ship" type="number" min="0" inputmode="numeric" value="0"></div>
+      </div>
+      <div class="sum" style="margin-top:16px"><span>المجموع</span><span id="total">0 جنيه</span></div>
+      <button type="submit" class="t-submit" id="send">تسجيل الأوردر</button>
+      <div class="t-msg" id="msg" role="status"></div>
+    </div>
+  </form>
+</div>
+
+<script>
+var PRODUCTS = [
+  ['شورت عادي',350],['توب حريمي المتكامل',400],['حزام بطن',250],['مشد شورت بكورسيه',550],['مشد كامل بكيني',550],
+  ['مشد كامل بكبش مفتوح',600],['مشد كامل بكبش',550],['مشد كامل مقفول',450],['مشد كيرفي كبش',500]
+];
+var SIZES = ['S','M','L','XL','XXL','XXXL','3XL','Free Size'];
+var GOVS = ['القاهرة','الجيزة','الإسكندرية','الدقهلية','الشرقية','القليوبية','المنوفية','الغربية','البحيرة','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','البحر الأحمر','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','الوادي الجديد','مطروح'];
+
+var $ = function (id) { return document.getElementById(id); };
+var code = '', who = '';
+
+function store(k, v) { try { if (v == null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} }
+function read(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }
+function show(el, cls, text) { el.className = 't-msg ' + cls; el.textContent = text; }
+function opts(arr, first) {
+  return (first ? '<option value="">' + first + '</option>' : '') +
+    arr.map(function (x) { return '<option>' + x + '</option>'; }).join('');
+}
+
+/* ---------- login ---------- */
+function enter(name) {
+  who = name;
+  $('login').hidden = true; $('order').hidden = false; $('who').hidden = false;
+  $('whoName').textContent = 'سجّلي باسم: ' + name;
+}
+function logout() { store('tcode', null); store('tname', null); location.reload(); }
+function login(c, silent) {
+  return fetch('/api/team-login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: c }) })
+    .then(function (r) { return r.json().catch(function () { return { ok: false }; }).then(function (d) { return { status: r.status, d: d }; }); })
+    .then(function (x) {
+      if (x.d.ok) { code = c; store('tcode', c); store('tname', x.d.name); enter(x.d.name); return; }
+      if (silent) return;
+      show($('loginMsg'), 'err', x.status === 503 ? 'الصفحة لسه متفعلتش. كلمي المدير.' : 'الكود غلط.');
+    })
+    .catch(function () { if (!silent) show($('loginMsg'), 'err', 'مفيش اتصال بالإنترنت.'); });
+}
+$('loginBtn').addEventListener('click', function () { var c = $('code').value.trim(); if (c) login(c, false); });
+$('code').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('loginBtn').click(); } });
+$('logout').addEventListener('click', logout);
+
+/* ---------- lines ---------- */
+function addLine() {
+  var d = document.createElement('div');
+  d.className = 'line';
+  d.innerHTML =
+    '<div class="line-grid">' +
+    '<div class="p"><label>المنتج *</label><select class="f-prod">' + opts(PRODUCTS.map(function (p) { return p[0]; }), 'اختاري المنتج') + '</select></div>' +
+    '<div><label>المقاس *</label><select class="f-size">' + opts(SIZES, 'المقاس') + '</select></div>' +
+    '<div><label>الكمية</label><input class="f-qty" type="number" min="1" value="1" inputmode="numeric"></div>' +
+    '<div><label>السعر</label><input class="f-price" type="number" min="0" inputmode="numeric"></div>' +
+    '</div>' +
+    '<div class="line-foot"><span>إجمالي المنتج: <b class="f-sub">0</b> جنيه</span><button type="button" class="rm">حذف</button></div>';
+  $('lines').appendChild(d);
+  d.querySelector('.f-prod').addEventListener('change', function () {
+    var p = PRODUCTS.filter(function (x) { return x[0] === this.value; }.bind(this))[0];
+    d.querySelector('.f-price').value = p ? p[1] : '';
+    calc();
+  });
+  d.querySelectorAll('input').forEach(function (i) { i.addEventListener('input', calc); });
+  d.querySelector('.rm').addEventListener('click', function () {
+    if ($('lines').children.length > 1) { d.remove(); calc(); }
+  });
+  calc();
+}
+function lineData() {
+  return Array.prototype.map.call($('lines').children, function (d) {
+    return {
+      product: d.querySelector('.f-prod').value, size: d.querySelector('.f-size').value,
+      qty: Number(d.querySelector('.f-qty').value), price: Number(d.querySelector('.f-price').value), el: d
+    };
+  });
+}
+function calc() {
+  var t = 0;
+  lineData().forEach(function (l) {
+    var s = (l.qty > 0 && l.price >= 0) ? l.qty * l.price : 0;
+    l.el.querySelector('.f-sub').textContent = s;
+    t += s;
+  });
+  t += Number($('ship').value) || 0;
+  $('total').textContent = t + ' جنيه';
+}
+$('addLine').addEventListener('click', addLine);
+$('ship').addEventListener('input', calc);
+
+/* ---------- submit ---------- */
+function reset() {
+  ['name', 'phone', 'fb', 'addr', 'notes'].forEach(function (i) { $(i).value = ''; });
+  $('gov').selectedIndex = 0; $('ship').value = 0;
+  $('lines').innerHTML = ''; addLine();
+}
+$('order').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var m = $('msg');
+  var name = $('name').value.trim(), phone = $('phone').value.trim(), gov = $('gov').value, addr = $('addr').value.trim();
+  var lines = lineData();
+  if (!name) return show(m, 'err', 'اكتبي الاسم.');
+  if (!/^01[0-9]{9}$/.test(phone)) return show(m, 'err', 'رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01.');
+  if (!gov) return show(m, 'err', 'اختاري المحافظة.');
+  if (!addr) return show(m, 'err', 'اكتبي العنوان.');
+  for (var i = 0; i < lines.length; i++) {
+    if (!lines[i].product || !lines[i].size) return show(m, 'err', 'اختاري المنتج والمقاس في كل سطر.');
+    if (!(lines[i].qty >= 1)) return show(m, 'err', 'الكمية لازم تكون 1 على الأقل.');
+    if (!(lines[i].price >= 0) || $('lines').children[i].querySelector('.f-price').value === '') return show(m, 'err', 'اكتبي السعر.');
+  }
+  var btn = $('send'); btn.disabled = true; btn.textContent = 'جاري التسجيل...';
+  fetch('/api/team-order', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      code: code,
+      order: {
+        customer: { name: name, phone: phone, governorate: gov, address: addr, notes: $('notes').value.trim(), fb: $('fb').value.trim() },
+        items: lines.map(function (l) { return { product: l.product, size: l.size, price: l.price, qty: l.qty }; }),
+        shipping: $('ship').value
+      }
+    })
+  })
+    .then(function (r) { return r.json().catch(function () { return { ok: false }; }).then(function (d) { return { status: r.status, d: d }; }); })
+    .then(function (x) {
+      if (x.status === 401) { show(m, 'err', 'الكود انتهى. اخرجي وادخلي تاني.'); return; }
+      if (!x.d.ok) { show(m, 'err', 'الأوردر ما اتسجلش. حاولي تاني، ولو اتكرر كلمي المدير.'); return; }
+      if (x.d.sheet === false || x.d.telegram === false) {
+        show(m, 'warn', 'الأوردر وصل، لكن ' + (x.d.sheet === false ? 'مانزلش في الشيت' : 'مابعتش على تليجرام') + '. بلغي المدير.');
+      } else {
+        show(m, 'ok', '✓ الأوردر اتسجل ونزل في الشيت.');
+      }
+      reset();
+    })
+    .catch(function () { show(m, 'err', 'مفيش اتصال بالإنترنت. الأوردر ما اتسجلش.'); })
+    .finally(function () { btn.disabled = false; btn.textContent = 'تسجيل الأوردر'; });
+});
+
+/* ---------- start ---------- */
+$('gov').innerHTML = opts(GOVS, 'اختاري المحافظة');
+addLine();
+var saved = read('tcode');
+if (saved) login(saved, true);
+</script>
+</body>
+</html>
