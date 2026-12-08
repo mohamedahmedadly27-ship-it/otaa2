@@ -3,7 +3,7 @@
    2) cart link with item count in the header
    3) floating WhatsApp button */
 (function () {
-  var WA = '201055365258';
+  var WA = '201108189880';
 
   /* ---- toast (replaces alert) ---- */
   var toastEl, toastTimer;
