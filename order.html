@@ -190,23 +190,14 @@ document.getElementById('orderForm').addEventListener('submit', async function(e
 ⏰ *وقت الطلب:* ${new Date().toLocaleString('ar-EG')}
   `.trim();
 
-  // استبدل هنا بالـ Token و Chat ID بتوعك
-  const BOT_TOKEN = '8833171800:AAFz2osa1Maz5hjuN95Q7yj73ffKZbjCgCs';
-  const CHAT_ID = '8962458939';
-
-  const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
-
+  // الإرسال عن طريق الـ Worker (worker.js)، والتوكن محفوظ عنده ومش في الموقع
   try {
-    const response = await fetch(url, {
+    const response = await fetch('/api/order', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({
-        chat_id: CHAT_ID,
-        text: message,
-        parse_mode: 'Markdown'
-      })
+      body: JSON.stringify({ text: message })
     });
 
     const result = await response.json();
