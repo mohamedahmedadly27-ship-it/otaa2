@@ -186,6 +186,44 @@ src="https://www.facebook.com/tr?id=1414229307578927&ev=PageView&noscript=1"
   </div>
 </section>
 
+<section class="sizefinder" id="size-guide">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>مش عارفة تختاري مقاسك؟</h2>
+      <p style="color:var(--ink-2);font-size:15px;">اكتبي وزنك وهنقولك المقاس المناسب على طول</p>
+    </div>
+    <div class="sf-card">
+      <label class="sf-input">
+        <span>وزنك بالكيلو</span>
+        <input id="sfWeight" type="number" inputmode="numeric" min="30" max="200" placeholder="مثلًا 85">
+      </label>
+      <div id="sfResult" class="sf-result" aria-live="polite">اكتبي وزنك فوق ويظهر لك مقاسك</div>
+      <table class="sf-table">
+        <thead><tr><th>المقاس</th><th>الوزن</th></tr></thead>
+        <tbody><tr data-size="S" data-min="60" data-max="70"><td>S</td><td>من 60 - 70 كيلو</td></tr><tr data-size="M" data-min="70" data-max="80"><td>M</td><td>من 70 - 80 كيلو</td></tr><tr data-size="L" data-min="80" data-max="90"><td>L</td><td>من 80 - 90 كيلو</td></tr><tr data-size="XL" data-min="90" data-max="100"><td>XL</td><td>من 90 - 100 كيلو</td></tr><tr data-size="XXL" data-min="100" data-max="110"><td>XXL</td><td>من 100 - 110 كيلو</td></tr><tr data-size="XXXL" data-min="110" data-max="120"><td>XXXL</td><td>من 110 - 120 كيلو</td></tr><tr data-size="XXXXL" data-min="120" data-max="130"><td>XXXXL</td><td>من 120 - 130 كيلو</td></tr></tbody>
+      </table>
+      <p class="sf-note">لو وزنك بين مقاسين، اختاري الأكبر لراحة أكتر. وأي استفسار كلمينا على واتساب.</p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var inp=document.getElementById('sfWeight'),out=document.getElementById('sfResult');
+  var rows=[].slice.call(document.querySelectorAll('.sf-table tbody tr'));
+  if(!inp)return;
+  inp.addEventListener('input',function(){
+    rows.forEach(function(r){r.classList.remove('on');});
+    var w=parseFloat(inp.value);
+    if(!w){out.textContent='اكتبي وزنك فوق ويظهر لك مقاسك';out.className='sf-result';return;}
+    var pick=null;
+    if(w<60){pick=rows[0];}
+    else if(w>=130){out.innerHTML='وزنك أكبر من الجدول، كلمينا على <a href="https://wa.me/201108189880" target="_blank" rel="noopener">واتساب</a> ونختارلك المقاس.';out.className='sf-result show';return;}
+    else{rows.forEach(function(r){if(w>=+r.dataset.min&&w<+r.dataset.max)pick=r;});}
+    if(pick){pick.classList.add('on');out.innerHTML='مقاسك المناسب: <b>'+pick.dataset.size+'</b>';out.className='sf-result show';}
+  });
+})();
+</script>
+
 <section class="guarantee-section">
   <div class="wrap guarantee-grid">
     <div class="seal-wrap">
