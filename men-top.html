@@ -85,8 +85,6 @@ src="https://www.facebook.com/tr?id=1414229307578927&ev=PageView&noscript=1"
       <div class="gallery-main"><div class="price-badge"><span class="num">300</span><span class="cur">جنيه</span></div><img id="mainImg" src="images/men-top-1.jpg" alt="توب رجالي"></div>
       <div class="gallery-thumbs">
         <img src="images/men-top-1.jpg" class="active" onclick="document.getElementById('mainImg').src=this.src;document.querySelectorAll('.gallery-thumbs img').forEach(x=>x.classList.remove('active'));this.classList.add('active');">
-x.classList.remove('active'));this.classList.add('active');">
-x.classList.remove('active'));this.classList.add('active');">
 
       </div>
     </div>
@@ -111,6 +109,14 @@ x.classList.remove('active'));this.classList.add('active');">
         <div style="margin-bottom:20px;">
           <label style="display:block;margin-bottom:8px;font-weight:600;">اختاري المقاس:</label>
           <div id="sizeOptions" style="display:flex;gap:10px;flex-wrap:wrap;"></div>
+          <details class="size-guide">
+            <summary>📏 مش عارفة تختاري أنهي مقاس؟ شوفي جدول المقاسات</summary>
+            <table>
+              <thead><tr><th>المقاس</th><th>الوزن</th></tr></thead>
+              <tbody><tr><td>S</td><td>من 60 - 70 كيلو</td></tr><tr><td>M</td><td>من 70 - 80 كيلو</td></tr><tr><td>L</td><td>من 80 - 90 كيلو</td></tr><tr><td>XL</td><td>من 90 - 100 كيلو</td></tr><tr><td>XXL</td><td>من 100 - 110 كيلو</td></tr><tr><td>XXXL</td><td>من 110 - 120 كيلو</td></tr><tr><td>XXXXL</td><td>من 120 - 130 كيلو</td></tr></tbody>
+            </table>
+            <p>الجدول حسب الوزن. لو بين مقاسين، اختاري الأكبر لراحة أكتر.</p>
+          </details>
         </div>
 
         <button id="addToCart" class="whatsapp-btn" style="background:#E4B43C;color:#14151A;display:flex;align-items:center;justify-content:center;gap:8px;">
