@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Markazi+Text:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=El+Messiri:wght@500;600;700&family=Markazi+Text:wght@500;600;700&display=swap');
 
 :root{
   /* Dark theme: --ink = main text, --ivory = page background */
@@ -693,3 +693,74 @@ body{
 .sf-table td:first-child{font-weight:700;width:34%;border-left:1px solid rgba(228,180,60,.18)}
 .sf-table tr.on td{background:rgba(228,180,60,.28);color:#fff}
 .sf-note{margin:14px 0 0;font-size:12.5px;opacity:.7;text-align:center}
+
+
+/* =====================================================
+   Refresh v3 — Arabic typography, eyelet divider, clearer prices
+   (CSS only: no image files or markup touched)
+   ===================================================== */
+
+/* Headings: Cormorant for Latin letters, El Messiri for Arabic (Cormorant has no Arabic glyphs,
+   so Arabic used to fall back to whatever serif the browser picked). */
+h1,h2,h3,.ar-display{font-family:'Cormorant Garamond','El Messiri','Cairo',serif;font-weight:600;}
+.price-badge .num,.hero-visual .badge .num{font-family:'Cormorant Garamond','Cairo',serif;}
+
+/* Letter-spacing breaks the joins between Arabic letters, so Arabic text gets none.
+   Latin-only labels (brand name, PLUS tag, seal) keep theirs. */
+h1,h2,h3,h4,p,li,td,th,nav.links a,#mobileMenu a,.btn-primary,.btn-ghost,.header-cta,
+.page-hero h1,.hero h1,.eyebrow,.banner-overlay .tag,.banner-overlay h2,
+.pcard .pinfo span.tag,.piece-card .info span,.product-info .part-tag,.footer-grid h4,
+.announce-bar,.price-badge .cur,.hero-visual .badge .lbl{letter-spacing:0;}
+
+/* Section titles: a row of four eyelets (like the hook-and-eye closure on the garments)
+   replaces the plain gold bar. */
+.section-head h2::after,.system-band h2::after{
+  width:92px;height:10px;border-radius:0;
+  background:radial-gradient(circle at center,transparent 0 2px,var(--bronze) 2.3px 3.6px,transparent 3.9px) 0 50%/23px 10px repeat-x;
+}
+
+/* Header: shorter, so the sticky bar takes less of the screen */
+@media(min-width:1240px){
+  .logo .logo-img{width:64px;height:64px;}
+  .header-inner{padding-top:10px;}
+  nav.links{margin-top:6px;padding:8px 0 10px;}
+}
+@media(max-width:1239px){
+  /* the older .header-inner rule zeroed the side padding, so the logo and menu button touched the screen edge */
+  .header-inner{padding:10px 20px;}
+}
+@media(max-width:600px){
+  .header-inner{padding:10px 16px;}
+}
+
+/* Hero copy: a touch larger and tighter for the Arabic display face */
+.banner-overlay h2{font-size:clamp(22px,2.6vw,34px);line-height:1.35;}
+.banner-side .banner-overlay h2{font-size:clamp(19px,2.1vw,26px);}
+.page-hero h1{line-height:1.3;}
+
+/* Product cards: price is the second thing a shopper looks for, so it gets real weight,
+   and names reserve two lines so prices line up across a row. */
+.pgrid-section{padding:84px 0 70px;}
+.pcard .pinfo{padding:16px 12px 20px;}
+.pcard .pinfo h3{
+  font-size:17px;line-height:1.35;min-height:2.7em;margin-bottom:6px;
+  display:flex;align-items:center;justify-content:center;
+}
+.pcard .pinfo span.tag{font-size:16px;font-weight:700;color:var(--bronze);margin:0 0 4px;}
+.piece-card .info span{font-size:14px;font-weight:600;}
+.pcard .badge-new{font-weight:600;font-size:11.5px;padding:5px 11px;}
+
+/* Product page: more breathing room between title, description and price */
+.product-info h1{line-height:1.3;margin-bottom:14px;}
+.product-info .desc{line-height:1.9;}
+
+/* Trust strip: slightly larger text so it reads on phones */
+.trust-item h4{font-size:15px;}
+.trust-item p{font-size:13px;opacity:.9;}
+
+@media(max-width:600px){
+  .pcard .pinfo h3{font-size:14.5px;}
+  .pcard .pinfo span.tag{font-size:14.5px;}
+  .trust-item h4{font-size:13.5px;}
+  .trust-item p{font-size:12px;}
+}
