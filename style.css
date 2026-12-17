@@ -661,3 +661,32 @@ body{
     var(--ivory);
   background-attachment:fixed;
 }
+
+/* ===== Product photo presentation: preserve the full garment ===== */
+.gallery-main,
+.pcard .img-wrap,
+.piece-card .img-wrap,
+.banner-card,
+.hero-visual{
+  background:#f2ece2;
+}
+.gallery-main img,
+.pcard .img-wrap img,
+.piece-card .img-wrap img,
+.banner-card img,
+.hero-visual img{
+  object-fit:contain;
+  padding:10px;
+}
+.gallery-thumbs img{
+  object-fit:contain;
+  padding:3px;
+  background:#f2ece2;
+}
+@media(max-width:600px){
+  .gallery-main img,
+  .pcard .img-wrap img,
+  .piece-card .img-wrap img,
+  .banner-card img,
+  .hero-visual img{padding:6px;}
+}
