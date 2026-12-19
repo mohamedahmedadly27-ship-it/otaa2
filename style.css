@@ -957,3 +957,8 @@ footer .footer-grid a:hover{color:#fff1d6!important}
 .variant-btn:hover,
 .variant-btn.selected{border:0!important;outline:0!important;box-shadow:none!important}
 .variant-btn.selected{background:#ead8bf!important;color:#5d4635!important}
+
+/* Softer labels for product color and size choices. */
+.variant-btn{color:#a18d78!important;background:#f7f1e8!important;font-weight:600!important}
+.variant-btn:hover{color:#856b51!important;background:#efe2d1!important}
+.variant-btn.selected{color:#6b4e36!important;background:#ead8bf!important}
