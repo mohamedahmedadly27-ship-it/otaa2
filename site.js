@@ -73,7 +73,28 @@
     document.body.appendChild(a);
   }
 
-  function init() { injectCart(); injectWhatsApp(); }
+  function injectThemes() {
+    var inner = document.querySelector('.header-inner');
+    if (!inner || document.querySelector('.theme-switcher')) return;
+    var box = document.createElement('div');
+    box.className = 'theme-switcher';
+    box.setAttribute('aria-label', 'تغيير شكل الموقع');
+    box.innerHTML = '<button type="button" data-theme="rose" aria-label="الثيم الوردي"></button>' +
+      '<button type="button" data-theme="noir" aria-label="الثيم الداكن"></button>' +
+      '<button type="button" data-theme="ocean" aria-label="الثيم البحري"></button>';
+    var anchor = inner.querySelector('.menu-btn') || inner.lastElementChild;
+    inner.insertBefore(box, anchor);
+    var saved = localStorage.getItem('cf-theme') || 'rose';
+    function apply(theme) {
+      document.body.classList.remove('theme-rose','theme-noir','theme-ocean');
+      document.body.classList.add('theme-' + theme);
+      localStorage.setItem('cf-theme', theme);
+      box.querySelectorAll('button').forEach(function(btn){btn.classList.toggle('active', btn.dataset.theme === theme);});
+    }
+    box.querySelectorAll('button').forEach(function(btn){btn.addEventListener('click', function(){apply(btn.dataset.theme);});});
+    apply(saved);
+  }
+  function init() { injectCart(); injectWhatsApp(); injectThemes(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

@@ -767,3 +767,31 @@ h1,h2,h3,h4,p,li,td,th,nav.links a,#mobileMenu a,.btn-primary,.btn-ghost,.header
 
 /* Home side banner: crop from the top so the model's face stays in the frame */
 .banner-side img{object-position:50% 20%;}
+
+/* ===== Global fashion themes ===== */
+:root{--theme-bg:#fbf8f5;--theme-surface:#fff;--theme-text:#2b2027;--theme-muted:#786a72;--theme-accent:#b66e63;--theme-accent-2:#e0ac96;--theme-deep:#35232d;--theme-line:rgba(43,32,39,.12)}
+body{background:radial-gradient(900px 500px at 95% -5%,color-mix(in srgb,var(--theme-accent-2) 35%,transparent),transparent 65%),var(--theme-bg);color:var(--theme-text);font-family:'Cairo',sans-serif}
+body.theme-noir{--theme-bg:#121216;--theme-surface:#1e1e25;--theme-text:#f7f1e8;--theme-muted:#c8bcc0;--theme-accent:#d5a84b;--theme-accent-2:#6c4a2a;--theme-deep:#09090b;--theme-line:rgba(255,255,255,.13)}
+body.theme-ocean{--theme-bg:#f3f7f8;--theme-surface:#fff;--theme-text:#1d2b35;--theme-muted:#66747c;--theme-accent:#357f87;--theme-accent-2:#a8d4d3;--theme-deep:#17343b;--theme-line:rgba(29,43,53,.13)}
+body.theme-rose{--theme-bg:#fbf8f5;--theme-surface:#fff;--theme-text:#2b2027;--theme-muted:#786a72;--theme-accent:#b66e63;--theme-accent-2:#e0ac96;--theme-deep:#35232d;--theme-line:rgba(43,32,39,.12)}
+body,header,.page-hero,.pgrid-section,.combine-section,.policy-section,.payment-section,.sizefinder,footer,.pcard,.piece-card,.order-box,.price-box .price-tag,.price-option,.sf-card{transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+header{background:color-mix(in srgb,var(--theme-bg) 90%,transparent);border-bottom:1px solid var(--theme-line)}
+nav.links a,.menu-btn,.logo .brand-en,.pcard .pinfo h3,.piece-card .info h3,.section-head h2,.system-band h2,.trust-item h4,.hero h1,.page-hero h1,.product-info h1{color:var(--theme-text)}
+.logo .brand-en{font-family:'Playfair Display','Cormorant Garamond',serif;font-weight:700}
+.logo .plus-tag,.product-info .part-tag{color:var(--theme-accent);border-color:color-mix(in srgb,var(--theme-accent) 55%,transparent);background:color-mix(in srgb,var(--theme-accent) 10%,transparent)}
+.page-hero{background:radial-gradient(650px 260px at 50% 0%,color-mix(in srgb,var(--theme-accent) 20%,transparent),transparent 70%),linear-gradient(180deg,color-mix(in srgb,var(--theme-accent-2) 22%,var(--theme-bg)),var(--theme-bg));border-color:var(--theme-line)}
+.pcard,.piece-card,.policy-card,.sf-card,.order-box,.price-box .price-tag,.price-option{background:color-mix(in srgb,var(--theme-surface) 94%,transparent);border-color:var(--theme-line);color:var(--theme-text)}
+.pcard .pinfo span.tag,.price-option .opt-price,.price-box .price-tag .amount{color:var(--theme-accent)}
+.btn-primary{background:linear-gradient(135deg,var(--theme-accent-2),var(--theme-accent));box-shadow:0 10px 28px color-mix(in srgb,var(--theme-accent) 25%,transparent)}
+.btn-ghost{border-color:var(--theme-accent);color:var(--theme-accent)}
+.trust-strip,.combine-section{border-color:var(--theme-line);background:color-mix(in srgb,var(--theme-surface) 45%,var(--theme-bg))}
+.guarantee-section{background:var(--theme-deep);border-color:color-mix(in srgb,var(--theme-accent) 35%,transparent)}
+.footer-grid p,.footer-grid a,.footer-bottom{color:color-mix(in srgb,var(--theme-text) 70%,transparent)}
+.theme-switcher{display:flex;align-items:center;gap:6px;margin-inline:8px;padding:5px;border:1px solid var(--theme-line);border-radius:999px;background:color-mix(in srgb,var(--theme-surface) 75%,transparent)}
+.theme-switcher button{width:25px;height:25px;border:2px solid transparent;border-radius:50%;cursor:pointer;padding:0;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.theme-switcher button[data-theme="rose"]{background:linear-gradient(135deg,#e0ac96,#9c5c62)}
+.theme-switcher button[data-theme="noir"]{background:linear-gradient(135deg,#202027,#d5a84b)}
+.theme-switcher button[data-theme="ocean"]{background:linear-gradient(135deg,#a8d4d3,#357f87)}
+.theme-switcher button.active{border-color:var(--theme-text);transform:scale(1.12)}
+@media(max-width:1239px){.theme-switcher{margin-inline-start:auto}}
+@media(max-width:600px){.theme-switcher{margin-inline:3px;gap:4px}.theme-switcher button{width:22px;height:22px}}
