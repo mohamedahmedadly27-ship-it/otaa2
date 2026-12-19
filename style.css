@@ -962,3 +962,16 @@ footer .footer-grid a:hover{color:#fff1d6!important}
 .variant-btn{color:#a18d78!important;background:#f7f1e8!important;font-weight:600!important}
 .variant-btn:hover{color:#856b51!important;background:#efe2d1!important}
 .variant-btn.selected{color:#6b4e36!important;background:#ead8bf!important}
+
+/* Homepage simple mode: products first, no duplicated long marketing blocks. */
+.homepage .vertical-hero,
+.homepage .guarantee-section,
+.homepage .combine-section,
+.homepage .payment-section{display:none!important}
+.homepage .sizefinder{padding:34px 0 38px}
+.homepage .sizefinder .section-head{margin-bottom:18px}
+.homepage .sizefinder .sf-card{padding:20px;max-width:520px}
+.homepage .sizefinder .sf-table{font-size:13px}
+.homepage .sizefinder .sf-table th,.homepage .sizefinder .sf-table td{padding:7px}
+.homepage .sizefinder .sf-note{margin-top:10px;font-size:12px}
+.homepage footer{margin-top:20px}
