@@ -113,7 +113,80 @@
     box.querySelectorAll('button').forEach(function(btn){btn.addEventListener('click', function(){apply(btn.dataset.theme);});});
     apply(saved);
   }
-  function init() { injectCart(); initPremiumSlider(); }
+  /* ---- product navigation: one compact vertical menu on every storefront page ---- */
+  function productLinks() {
+    return [
+      ['shorts.html', 'شورت عادي'],
+      ['top.html', 'توب حريمي المتكامل'],
+      ['belt.html', 'حزام بطن'],
+      ['vest.html', 'مشد شورت بكورسيه'],
+      ['sleeves.html', 'مشد كامل بكيني'],
+      ['shorts-2.html', 'مشد كامل بكبش مفتوح'],
+      ['belt-shorts.html', 'مشد كامل بكبش'],
+      ['full-closed.html', 'مشد كامل مقفول'],
+      ['curvy.html', 'مشد كيرفي كبش'],
+      ['men-top.html', 'توب رجالي']
+    ];
+  }
+  function buildProductsMenu() {
+    if (/checkout\.html$|\/checkout$/.test(location.pathname)) return;
+    var menus = document.querySelectorAll('nav.links, #mobileMenu');
+    if (!menus.length) return;
+    var links = productLinks();
+    menus.forEach(function(container) {
+      if (container.querySelector('.products-menu')) return;
+      var menu = document.createElement('div');
+      menu.className = 'products-menu';
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'products-menu-toggle';
+      button.setAttribute('aria-expanded', 'false');
+      button.innerHTML = '<span>المنتجات الأخرى</span><span class="products-menu-chevron" aria-hidden="true">⌄</span>';
+      var panel = document.createElement('div');
+      panel.className = 'products-menu-panel';
+      panel.setAttribute('aria-label', 'قائمة المنتجات الأخرى');
+      links.forEach(function(item) {
+        var a = document.createElement('a');
+        a.href = item[0];
+        a.textContent = item[1];
+        panel.appendChild(a);
+      });
+      menu.appendChild(button);
+      menu.appendChild(panel);
+      // Remove the old repeated product links from this navigation container.
+      Array.prototype.slice.call(container.querySelectorAll('a[href]')).forEach(function(a) {
+        if (links.some(function(item) { return a.getAttribute('href') === item[0]; })) a.remove();
+      });
+      // Keep the menu beside the homepage link.
+      var home = container.querySelector('a[href="index.html"]');
+      if (home) home.insertAdjacentElement('afterend', menu);
+      else container.appendChild(menu);
+      button.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var isOpen = menu.classList.toggle('open');
+        button.setAttribute('aria-expanded', String(isOpen));
+      });
+    });
+    document.addEventListener('click', function(e) {
+      document.querySelectorAll('.products-menu.open').forEach(function(menu) {
+        if (!menu.contains(e.target)) {
+          menu.classList.remove('open');
+          var toggle = menu.querySelector('.products-menu-toggle');
+          if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key !== 'Escape') return;
+      document.querySelectorAll('.products-menu.open').forEach(function(menu) {
+        menu.classList.remove('open');
+        var toggle = menu.querySelector('.products-menu-toggle');
+        if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  function init() { injectCart(); buildProductsMenu(); initPremiumSlider(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

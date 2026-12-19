@@ -907,3 +907,34 @@ nav.links a{font-size:15px;font-weight:600}
   .vertical-hero{padding:24px 0 30px}
   .vertical-hero-image{max-height:none;aspect-ratio:4/3}
 }
+
+/* =====================================================
+   One vertical products menu + soft contact icons
+   ===================================================== */
+.products-menu{position:relative;display:inline-flex;align-items:center;flex:none}
+.products-menu-toggle{display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;color:#302b27;font:inherit;font-size:15px;font-weight:600;cursor:pointer;padding:6px 0;white-space:nowrap}
+.products-menu-toggle:hover,.products-menu.open .products-menu-toggle{color:#a77b32}
+.products-menu-chevron{font-size:17px;line-height:1;transition:transform .2s;color:#b98a38}
+.products-menu.open .products-menu-chevron{transform:rotate(180deg)}
+.products-menu-panel{position:absolute;z-index:700;top:calc(100% + 10px);right:0;display:grid;min-width:245px;padding:8px;background:#fffdf9;border:1px solid rgba(72,61,50,.18);border-radius:10px;box-shadow:0 16px 34px rgba(66,48,30,.16);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s}
+.products-menu.open .products-menu-panel{opacity:1;visibility:visible;transform:translateY(0)}
+.products-menu-panel a{display:block!important;color:#3b332c!important;font-size:14px!important;font-weight:500!important;padding:9px 12px!important;border-radius:6px;white-space:nowrap}
+.products-menu-panel a:hover,.products-menu-panel a:focus-visible{background:#f3e8d8;color:#9a712b!important}
+/* The old color selector is not used; remove its inner line/border everywhere. */
+.theme-switcher,.theme-switcher button{border:0!important;box-shadow:none!important}
+/* Contact icons use a warm beige treatment instead of near-black outlines. */
+.trust-item .ic,.gpoint .gic{border:0!important;background:#ead8bf!important;color:#76583d!important;box-shadow:none!important}
+.floating-whatsapp,.wa-float{border:0!important;outline-color:#ead8bf}
+
+@media(max-width:1239px){
+  nav.links .products-menu{display:inline-flex}
+}
+@media(max-width:600px){
+  nav.links .products-menu{display:none}
+  #mobileMenu .products-menu{display:flex;flex-direction:column;width:min(88vw,320px);align-items:stretch}
+  #mobileMenu .products-menu-toggle{justify-content:center;color:#f7f1e8;font-size:19px;padding:9px 14px}
+  #mobileMenu .products-menu-panel{position:static;display:none;min-width:0;margin-top:5px;background:rgba(255,255,255,.06);border-color:rgba(234,216,191,.28);box-shadow:none;transform:none}
+  #mobileMenu .products-menu.open .products-menu-panel{display:grid;opacity:1;visibility:visible}
+  #mobileMenu .products-menu-panel a{color:#f7f1e8!important;text-align:center;padding:8px!important}
+  #mobileMenu .products-menu-panel a:hover,#mobileMenu .products-menu-panel a:focus-visible{background:rgba(234,216,191,.16);color:#ead8bf!important}
+}
