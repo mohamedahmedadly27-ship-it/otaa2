@@ -868,3 +868,42 @@ nav.links a{font-size:15px;font-weight:600}
 .checkout-intro{padding-top:24px}.checkout-container{padding-top:24px;padding-bottom:46px}.checkout-form{padding:28px 32px}.form-section{padding-bottom:18px;margin-bottom:20px}.cart-summary{padding:22px;top:18px}
 @media(max-width:800px){.vertical-hero{padding:30px 0 38px}.vertical-hero .wrap{gap:24px}.vertical-hero-image{max-height:none}.vertical-catalog{padding:38px 0 44px}.product-row-copy{padding:24px 20px}}
 @media(max-width:600px){.page-hero{padding:32px 0 24px}.hero{padding:28px 0 18px}.premium-slider{height:500px;min-height:0}.featured-top{padding:22px 0 14px}.featured-top-grid{gap:10px}.vertical-hero-copy h1{font-size:42px}.vertical-hero-copy p{font-size:14px;line-height:1.8}.vertical-catalog{padding:32px 0 38px}.product-rows{gap:14px}.product-row-media{aspect-ratio:4/4.6}.product-row-copy{padding:22px 18px}.product-row-copy p{font-size:14px;line-height:1.75;margin-bottom:16px}.product-row-bottom{gap:14px}.product-row-bottom strong{font-size:22px}.shape-section{padding:32px 0 6px}.pgrid-section{padding:34px 0 30px}.pgrid{gap:10px}.pcard .pinfo h3{min-height:2.4em}.trust-strip{padding:22px 0;margin-top:22px}.guarantee-section{padding:36px 0}footer{padding-top:32px;margin-top:24px}.checkout-intro{padding-top:18px}.checkout-container{padding:18px 16px 34px}.checkout-form{padding:20px 16px}.cart-summary{padding:18px}}
+
+/* =====================================================
+   Homepage compact cards + clearer reading contrast
+   ===================================================== */
+/* Stronger hierarchy: dark text, softer supporting copy, clearer card edges. */
+.index-page,.browse-categories,.featured-top,.vertical-catalog{--home-title:#241f1a;--home-copy:#5f554c;--home-line:rgba(72,61,50,.2)}
+.browse-head h2,.featured-top-head h2,.vertical-catalog .section-head h2,.product-row-copy h2{color:var(--home-title)}
+.browse-head p,.vertical-catalog .section-head p,.product-row-copy p{color:var(--home-copy)}
+.category-links a,.featured-top-card,.product-row{border-color:var(--home-line)}
+.product-row{box-shadow:0 8px 20px rgba(66,48,30,.07)}
+
+/* Ten large rows become a clean product-card grid on the homepage. */
+.vertical-catalog .product-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.vertical-catalog .product-row,.vertical-catalog .product-row-reverse{display:flex;flex-direction:column;min-height:0;grid-template-columns:none}
+.vertical-catalog .product-row-media{width:100%;height:230px;min-height:0;aspect-ratio:auto;background:#f0ebe3}
+.vertical-catalog .product-row-media img{object-fit:contain;padding:12px}
+.vertical-catalog .product-row-copy{padding:16px 18px 18px;justify-content:flex-start;flex:1}
+.vertical-catalog .product-row-copy h2{font-size:24px;line-height:1.25;margin:8px 0 6px}
+.vertical-catalog .product-row-copy p{font-size:13px;line-height:1.7;margin-bottom:14px}
+.vertical-catalog .product-row-bottom{margin-top:auto;justify-content:space-between;gap:10px}
+.vertical-catalog .product-row-bottom strong{font-size:20px}
+.vertical-catalog .product-row-bottom .btn-primary{padding:9px 17px;font-size:13px}
+
+/* The second hero stays useful but no longer creates a huge empty block. */
+.vertical-hero{padding:30px 0 34px}
+.vertical-hero .wrap{gap:34px}
+.vertical-hero-image{max-height:360px}
+
+@media(max-width:700px){
+  .vertical-catalog .product-rows{grid-template-columns:1fr;gap:14px}
+  .vertical-catalog .product-row-media{height:190px}
+  .vertical-catalog .product-row-media img{padding:10px}
+  .vertical-catalog .product-row-copy{padding:14px 16px 16px}
+  .vertical-catalog .product-row-copy h2{font-size:22px}
+  .vertical-catalog .product-row-copy p{font-size:13px;margin-bottom:11px}
+  .vertical-catalog .product-row-bottom strong{font-size:19px}
+  .vertical-hero{padding:24px 0 30px}
+  .vertical-hero-image{max-height:none;aspect-ratio:4/3}
+}
