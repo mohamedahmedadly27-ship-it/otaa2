@@ -129,7 +129,8 @@
     ];
   }
   function buildProductsMenu() {
-    if (/checkout\.html$|\/checkout$/.test(location.pathname)) return;
+    var productPage = /(?:shorts|top|belt|vest|sleeves|shorts-2|belt-shorts|full-closed|curvy|men-top)\.html$/.test(location.pathname);
+    if (!productPage || /checkout\.html$|\/checkout$/.test(location.pathname)) return;
     var menus = document.querySelectorAll('nav.links, #mobileMenu');
     if (!menus.length) return;
     var links = productLinks();

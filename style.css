@@ -938,3 +938,9 @@ nav.links a{font-size:15px;font-weight:600}
   #mobileMenu .products-menu-panel a{color:#f7f1e8!important;text-align:center;padding:8px!important}
   #mobileMenu .products-menu-panel a:hover,#mobileMenu .products-menu-panel a:focus-visible{background:rgba(234,216,191,.16);color:#ead8bf!important}
 }
+
+/* Product dropdown must be able to extend below the navigation row. */
+@media(min-width:901px){
+  nav.links:has(.products-menu){overflow:visible;overflow-x:visible}
+  nav.links:has(.products-menu) .products-menu-panel{right:auto;left:0}
+}
