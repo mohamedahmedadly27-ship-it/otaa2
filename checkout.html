@@ -202,6 +202,47 @@
   background: #2B2E35;
   font-weight: 600;
 }
+
+/* ===== Checkout premium refresh ===== */
+.checkout-intro{display:flex;align-items:end;justify-content:space-between;gap:28px;padding:34px 20px 4px}
+.checkout-intro-copy h2{font-family:'Cairo',sans-serif;font-size:clamp(28px,4vw,42px);line-height:1.2;margin:10px 0 8px;color:var(--ink)}
+.checkout-intro-copy p{color:var(--ink-2);margin:0;line-height:1.8}
+.checkout-steps{display:flex;align-items:center;gap:10px;color:var(--ink-2);font-size:13px;white-space:nowrap}
+.checkout-steps span{display:inline-flex;align-items:center;gap:7px}
+.checkout-steps b{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;border:1px solid var(--line);font-size:12px}
+.checkout-steps .is-current{color:var(--ink);font-weight:700}
+.checkout-steps .is-current b{background:var(--bronze);border-color:var(--bronze);color:#fff}
+.checkout-steps i{width:26px;height:1px;background:var(--line)}
+.checkout-container{padding:34px 20px 70px;gap:28px;align-items:start}
+.checkout-form,.cart-summary{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 16px 40px rgba(72,61,50,.08)}
+.checkout-form{padding:clamp(22px,4vw,42px)}
+.cart-summary{padding:26px;top:28px}
+.form-section{padding-bottom:24px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.form-section:last-of-type{border-bottom:0;padding-bottom:0}
+.form-section h3{font-size:19px;margin-bottom:18px;color:var(--ink)}
+.form-group label{color:var(--ink-2);font-weight:600;margin-bottom:8px}
+.form-group input,.form-group select,.form-group textarea{background:#fffdf9;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px 15px;outline:none;transition:border-color .2s,box-shadow .2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--bronze);box-shadow:0 0 0 3px rgba(185,138,56,.12)}
+.payment-option{background:#fffdf9;border:1px solid var(--line);border-radius:12px;padding:16px}
+.payment-option.selected{border-color:var(--bronze);background:rgba(185,138,56,.07);box-shadow:0 5px 14px rgba(185,138,56,.08)}
+.cart-summary h3{font-family:'Cairo',sans-serif;font-size:22px;margin-bottom:18px!important}
+.cart-item{gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cart-item-img{width:76px;height:92px;object-fit:contain;background:#f5f0e9;border-radius:10px;padding:6px}
+.cart-item-name{font-size:15px;color:var(--ink)}
+.cart-item-variant{color:var(--ink-2)}
+.cart-item-price{color:var(--bronze);font-size:15px;white-space:nowrap}
+.qty-btn{border:1px solid var(--line);background:#fffdf9;color:var(--ink);border-radius:7px}
+.qty-btn:hover{background:rgba(185,138,56,.1);border-color:var(--bronze)}
+.cart-totals{border-top:1px solid var(--line)}
+.cart-total-row.final{border-top:1px solid var(--line);font-size:20px;color:var(--ink)}
+.submit-btn{background:var(--ink);color:#fff;border-radius:10px;padding:17px;box-shadow:0 10px 22px rgba(35,37,43,.16);transition:transform .2s,background .2s}
+.submit-btn:hover{background:#111216;transform:translateY(-2px)}
+.checkout-note{display:flex;align-items:center;gap:9px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink-2);font-size:12px}
+.checkout-note span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(37,211,102,.12);color:#1c9e4a;font-weight:800}
+.checkout-note p{margin:0}
+.empty-cart{display:grid;justify-items:center;text-align:center;gap:8px;padding:34px 10px;color:var(--ink-2)}
+.empty-cart>span{font-size:34px}.empty-cart strong{color:var(--ink);font-size:17px}.empty-cart p{margin:0;font-size:13px;line-height:1.7}.empty-cart-link{color:var(--bronze);font-weight:700;text-decoration:none;margin-top:4px}
+@media(max-width:700px){.checkout-intro{display:block;padding-top:24px}.checkout-steps{margin-top:22px;justify-content:space-between;gap:5px}.checkout-steps i{flex:1}.checkout-container{padding-top:24px}.cart-summary{position:static}.checkout-form{padding:22px 17px}}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -264,6 +305,17 @@ src="https://www.facebook.com/tr?id=1414229307578927&ev=PageView&noscript=1"
     <div class="crumbs"><a href="index.html">الرئيسية</a> / <span>إتمام الطلب</span></div>
   </div>
 </section>
+
+<div class="checkout-intro wrap" aria-label="خطوات إتمام الطلب">
+  <div class="checkout-intro-copy">
+    <span class="product-kicker">CORSET FASHION PLUS</span>
+    <h2>كمّلي طلبك براحة</h2>
+    <p>راجعي القطع والمقاسات، ثم اكتبي بيانات التوصيل. الدفع عند الاستلام متاح.</p>
+  </div>
+  <div class="checkout-steps" aria-label="مراحل الطلب">
+    <span class="is-current"><b>1</b> السلة</span><i></i><span><b>2</b> البيانات</span><i></i><span><b>3</b> التأكيد</span>
+  </div>
+</div>
 
 <div class="checkout-container">
   <div class="checkout-form">
@@ -379,6 +431,7 @@ src="https://www.facebook.com/tr?id=1414229307578927&ev=PageView&noscript=1"
         <span id="total">0 جنيه</span>
       </div>
     </div>
+    <div class="checkout-note"><span aria-hidden="true">✓</span><p>بياناتك بتستخدم فقط لتجهيز وتوصيل طلبك.</p></div>
   </div>
 </div>
 
@@ -416,13 +469,13 @@ src="https://www.facebook.com/tr?id=1414229307578927&ev=PageView&noscript=1"
 <script>
 // المنتجات المتاحة
 const products = {
-  'shorts': { name: 'شورت عادي', price: 250, img: 'images/shorts-1.jpg', colors: ['أسود', 'بيج'], sizes: ['S', 'M', 'L', 'XL', 'XXL'] },
-  'top': { name: 'توب حريمي المتكامل', price: 300, img: 'images/top-complete-1.jpg', colors: ['أسود', 'أبيض'], sizes: ['S', 'M', 'L', 'XL'] },
-  'belt': { name: 'حزام بطن', price: 150, img: 'images/belt-1.jpg', colors: ['بيج', 'أسود'], sizes: ['Free Size'] },
-  'vest': { name: 'مشد شورت بكورسيه', price: 450, img: 'images/shorts-corset-1.jpg', colors: ['أسود'], sizes: ['M', 'L', 'XL', 'XXL'] },
-  'sleeves': { name: 'مشد كامل بكيني', price: 450, img: 'images/colombian-1.jpg', colors: ['أسود', 'بيج'], sizes: ['M', 'L', 'XL'] },
+  'shorts': { name: 'شورت عادي', price: 250, img: 'images/edited/shorts-product.png', colors: ['أسود', 'بيج'], sizes: ['S', 'M', 'L', 'XL', 'XXL'] },
+  'top': { name: 'توب حريمي المتكامل', price: 300, img: 'images/edited/top-complete-product.png', colors: ['أسود', 'أبيض'], sizes: ['S', 'M', 'L', 'XL'] },
+  'belt': { name: 'حزام بطن', price: 150, img: 'images/edited/belt-product.png', colors: ['بيج', 'أسود'], sizes: ['Free Size'] },
+  'vest': { name: 'مشد شورت بكورسيه', price: 450, img: 'images/edited/shorts-corset-product.png', colors: ['أسود'], sizes: ['M', 'L', 'XL', 'XXL'] },
+  'sleeves': { name: 'مشد كامل بكيني', price: 450, img: 'images/edited/colombian-product.png', colors: ['أسود', 'بيج'], sizes: ['M', 'L', 'XL'] },
   'shorts-2': { name: 'مشد كامل بكبش مفتوح', price: 500, img: 'images/open-1.jpg', colors: ['أسود'], sizes: ['L', 'XL', 'XXL'] },
-  'belt-shorts': { name: 'مشد كامل بكبش', price: 450, img: 'images/closed-1.jpg', colors: ['أسود'], sizes: ['M', 'L', 'XL'] },
+  'belt-shorts': { name: 'مشد كامل بكبش', price: 450, img: 'images/edited/closed-product.png', colors: ['أسود'], sizes: ['M', 'L', 'XL'] },
   'full-closed': { name: 'مشد كامل مقفول', price: 350, img: 'images/full-closed-1.jpg', colors: ['أسود'], sizes: ['S', 'M', 'L', 'XL', 'XXL', 'XXXL'] },
   'curvy': { name: 'مشد كيرفي كبش', price: 400, img: 'images/curvy-1.jpg', colors: ['أسود', 'بيج'], sizes: ['L', 'XL', 'XXL', '3XL'] },
   'men-top': { name: 'توب رجالي', price: 300, img: 'images/men-top-1.jpg', colors: ['أبيض'], sizes: ['M', 'L', 'XL', 'XXL'] }
@@ -435,7 +488,7 @@ let cart = JSON.parse(localStorage.getItem('cart') || '[]');
 function displayCart() {
   const cartItemsEl = document.getElementById('cartItems');
   if (cart.length === 0) {
-    cartItemsEl.innerHTML = '<p style="text-align:center;color:var(--ink-2);padding:40px 0;">السلة فارغة</p>';
+    cartItemsEl.innerHTML = '<div class="empty-cart"><span aria-hidden="true">🛍</span><strong>السلة لسه فاضية</strong><p>اختاري القطع اللي تناسبك وارجعي هنا لإتمام الطلب.</p><a class="empty-cart-link" href="index.html#products">تصفحي المنتجات</a></div>';
     document.getElementById('subtotal').textContent = '0 جنيه';
     document.getElementById('total').textContent = '0 جنيه';
     return;
