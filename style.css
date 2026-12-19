@@ -764,3 +764,6 @@ h1,h2,h3,h4,p,li,td,th,nav.links a,#mobileMenu a,.btn-primary,.btn-ghost,.header
   .trust-item h4{font-size:13.5px;}
   .trust-item p{font-size:12px;}
 }
+
+/* Home side banner: crop from the top so the model's face stays in the frame */
+.banner-side img{object-position:50% 20%;}
