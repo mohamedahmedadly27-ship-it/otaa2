@@ -838,3 +838,11 @@ nav.links a{color:#302b27;padding:6px 0}nav.links a.active{color:#b98a38;font-we
 .featured-top{padding:42px 0 24px;background:var(--ivory)}.featured-top-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}.featured-top-head h2{font-family:'Cairo',sans-serif;font-size:28px;color:#302b27}.featured-top-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.featured-top-card{background:#fff;border:1px solid rgba(72,61,50,.14);display:grid;grid-template-columns:110px 1fr;grid-template-rows:1fr 1fr;column-gap:16px;align-items:center;padding:10px;transition:transform .25s,box-shadow .25s}.featured-top-card:hover{transform:translateY(-4px);box-shadow:0 12px 25px rgba(66,48,30,.12)}.featured-top-card img{grid-row:1 / span 2;width:110px;height:132px;object-fit:cover;background:#f2eee8}.featured-top-card span{font-size:15px;font-weight:700;color:#332d28}.featured-top-card b{font-size:15px;color:#b98a38}
 .vertical-catalog{background:#f5f0e9}.vertical-catalog .section-head h2,.product-row-copy h2{color:#302b27}.vertical-catalog .section-head p,.product-row-copy p{color:#756a60}.product-row{background:#fffdf9;border-color:rgba(72,61,50,.13);box-shadow:0 12px 30px rgba(66,48,30,.08)}.product-row-copy .product-kicker,.featured-top .product-kicker{color:#a77b32}.product-row-bottom strong{color:#a77b32}.btn-primary{background:#b98a38;border-color:#b98a38;color:#fffdf9}.btn-primary:hover{background:#9d722d}
 @media(max-width:900px){.header-inner{padding:8px 0}.logo-img{width:48px;height:48px}nav.links{gap:20px;font-size:13px}.featured-top-grid{grid-template-columns:1fr}.featured-top-card{grid-template-columns:92px 1fr}.featured-top-card img{width:92px;height:110px}.featured-top-head{display:block}.featured-top-head h2{margin-top:8px}}
+
+/* RTL horizontal navigation: keep the first item fully visible on the right */
+@media(min-width:1240px){
+  .header-inner{min-width:0;gap:18px}
+  nav.links{min-width:0;flex:1 1 auto;justify-content:flex-start;direction:rtl;overflow-x:auto;overflow-y:hidden;padding:0 4px;scrollbar-width:none}
+  nav.links::-webkit-scrollbar{display:none}
+  nav.links a{flex:0 0 auto}
+}
