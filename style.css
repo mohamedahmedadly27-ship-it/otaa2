@@ -951,3 +951,9 @@ footer .footer-grid a,
 footer .footer-bottom{color:#dfc9aa!important}
 footer .footer-grid h4{color:#ead6b8!important}
 footer .footer-grid a:hover{color:#fff1d6!important}
+
+/* Variant controls: no dark line around color or size choices anywhere. */
+.variant-btn,
+.variant-btn:hover,
+.variant-btn.selected{border:0!important;outline:0!important;box-shadow:none!important}
+.variant-btn.selected{background:#ead8bf!important;color:#5d4635!important}
