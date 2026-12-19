@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mohamedahmedadly27-ship-it.github.io/otaa2/sitemap.xml

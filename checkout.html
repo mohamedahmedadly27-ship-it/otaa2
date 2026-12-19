@@ -372,7 +372,7 @@ src="https://www.facebook.com/tr?id=1414229307578927&ev=PageView&noscript=1"
       </div>
       <div class="cart-total-row">
         <span>الشحن</span>
-        <span id="shipping">يحسب لاحقاً</span>
+        <span id="shipping">يحدد حسب المحافظة</span>
       </div>
       <div class="cart-total-row final">
         <span>المجموع الكلي</span>
@@ -416,15 +416,15 @@ src="https://www.facebook.com/tr?id=1414229307578927&ev=PageView&noscript=1"
 <script>
 // المنتجات المتاحة
 const products = {
-  'shorts': { name: 'شورت عادي', price: 350, img: 'images/shorts-1.jpg', colors: ['أسود', 'بيج'], sizes: ['S', 'M', 'L', 'XL', 'XXL'] },
-  'top': { name: 'توب حريمي المتكامل', price: 400, img: 'images/top-complete-1.jpg', colors: ['أسود', 'أبيض'], sizes: ['S', 'M', 'L', 'XL'] },
-  'belt': { name: 'حزام بطن', price: 250, img: 'images/belt-1.jpg', colors: ['بيج', 'أسود'], sizes: ['Free Size'] },
-  'vest': { name: 'مشد شورت بكورسيه', price: 550, img: 'images/shorts-corset-1.jpg', colors: ['أسود'], sizes: ['M', 'L', 'XL', 'XXL'] },
-  'sleeves': { name: 'مشد كامل بكيني', price: 550, img: 'images/colombian-1.jpg', colors: ['أسود', 'بيج'], sizes: ['M', 'L', 'XL'] },
-  'shorts-2': { name: 'مشد كامل بكبش مفتوح', price: 600, img: 'images/open-1.jpg', colors: ['أسود'], sizes: ['L', 'XL', 'XXL'] },
-  'belt-shorts': { name: 'مشد كامل بكبش', price: 550, img: 'images/closed-1.jpg', colors: ['أسود'], sizes: ['M', 'L', 'XL'] },
+  'shorts': { name: 'شورت عادي', price: 350, img: 'images/shorts-1.jpg', colors: ['أسود', 'بيج'], sizes: ['S', 'M', 'L', 'XL', 'XXL', 'XXXL'] },
+  'top': { name: 'توب حريمي المتكامل', price: 400, img: 'images/top-complete-1.jpg', colors: ['أسود', 'أبيض'], sizes: ['S', 'M', 'L', 'XL', 'XXL', 'XXXL'] },
+  'belt': { name: 'حزام بطن', price: 250, img: 'images/belt-1.jpg', colors: ['بيج', 'أسود'], sizes: ['S', 'M', 'L', 'XL', 'XXL', 'XXXL'] },
+  'vest': { name: 'مشد شورت بكورسيه', price: 550, img: 'images/shorts-corset-1.jpg', colors: ['أسود'], sizes: ['S', 'M', 'L', 'XL', 'XXL', 'XXXL'] },
+  'sleeves': { name: 'مشد كامل بكيني', price: 550, img: 'images/colombian-1.jpg', colors: ['أسود', 'بيج'], sizes: ['S', 'M', 'L', 'XL', 'XXL', 'XXXL'] },
+  'shorts-2': { name: 'مشد كامل بكبش مفتوح', price: 600, img: 'images/open-1.jpg', colors: ['أسود'], sizes: ['S', 'M', 'L', 'XL', 'XXL', 'XXXL'] },
+  'belt-shorts': { name: 'مشد كامل بكبش', price: 550, img: 'images/closed-1.jpg', colors: ['أسود'], sizes: ['S', 'M', 'L', 'XL', 'XXL', 'XXXL'] },
   'full-closed': { name: 'مشد كامل مقفول', price: 450, img: 'images/full-closed-1.jpg', colors: ['أسود'], sizes: ['S', 'M', 'L', 'XL', 'XXL', 'XXXL'] },
-  'curvy': { name: 'مشد كيرفي كبش', price: 500, img: 'images/curvy-1.jpg', colors: ['أسود', 'بيج'], sizes: ['L', 'XL', 'XXL', '3XL'] },
+  'curvy': { name: 'مشد كيرفي كبش', price: 500, img: 'images/curvy-1.jpg', colors: ['أسود', 'بيج'], sizes: ['S', 'M', 'L', 'XL', 'XXL', 'XXXL'] },
   'men-top': { name: 'توب رجالي', price: 300, img: 'images/men-top-1.jpg', colors: ['أبيض'], sizes: ['M', 'L', 'XL', 'XXL'] }
 };
 
@@ -542,7 +542,7 @@ document.getElementById('checkoutForm').addEventListener('submit', function(e) {
 
   // الإرسال بيتم عن طريق الـ Worker (worker.js) والتوكن محفوظ عنده كـ Secret.
   function sendOrder(text) {
-    return fetch('/api/order', {
+    return fetch('api/order', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text: text })
@@ -561,11 +561,14 @@ document.getElementById('checkoutForm').addEventListener('submit', function(e) {
       cart = [];
       displayCart();
     } else {
-      alert('❌ حدث خطأ في الإرسال، حاولي مرة أخرى');
+      throw new Error('order endpoint rejected the request');
     }
   })
   .catch(error => {
-    alert('❌ حدث خطأ في الإرسال، تأكدي من الاتصال بالإنترنت');
+    // GitHub Pages has no server endpoint: keep ordering possible through WhatsApp.
+    const waUrl = 'https://wa.me/201108189880?text=' + encodeURIComponent(message);
+    window.open(waUrl, '_blank', 'noopener');
+    alert('تم فتح واتساب لإرسال الطلب مباشرة.');
   })
   .finally(() => {
     submitBtn.disabled = false;
