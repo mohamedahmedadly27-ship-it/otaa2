@@ -944,3 +944,10 @@ nav.links a{font-size:15px;font-weight:600}
   nav.links:has(.products-menu){overflow:visible;overflow-x:visible}
   nav.links:has(.products-menu) .products-menu-panel{right:auto;left:0}
 }
+
+/* Footer text: warm beige across every page, including checkout. */
+footer .footer-grid p,
+footer .footer-grid a,
+footer .footer-bottom{color:#dfc9aa!important}
+footer .footer-grid h4{color:#ead6b8!important}
+footer .footer-grid a:hover{color:#fff1d6!important}
