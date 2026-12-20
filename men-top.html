@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>توب رجالي | CORSET FASHION Plus</title>
-<meta name="description" content="توب رجالي أبيض تانك توب قطن مريح، بقصة مناسبة للاستخدام اليومي وتحت الهدوم.">
+<meta name="description" content="توب رجالي أبيض وأسود تانك توب قطن مريح، بقصة مناسبة للاستخدام اليومي وتحت الهدوم.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=El+Messiri:wght@500;600;700&family=Markazi+Text:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -68,7 +68,7 @@ src="https://www.facebook.com/tr?id=1414229307578927&ev=PageView&noscript=1"
     <div class="product-info">
       <span class="part-tag">Men's Top</span>
       <h1>توب رجالي</h1>
-      <p class="desc">توب رجالي أبيض (تانك توب) من قطن مريح بقصة مناسبة للاستخدام اليومي وتحت الهدوم.</p>
+      <p class="desc">توب رجالي (تانك توب) متوفر باللون الأبيض والأسود، من قطن مريح بقصة مناسبة للاستخدام اليومي وتحت الهدوم.</p>
       <ul class="feature-list">
 <li><span class="hook"></span><div class="txt"><strong>قطن مريح</strong><span>خامة ناعمة تسمح للجسم بالتنفس</span></div></li>
 <li><span class="hook"></span><div class="txt"><strong>قصة تانك توب</strong><span>مناسب للاستخدام اليومي وتحت الهدوم</span></div></li>
@@ -193,7 +193,7 @@ const productData = {
   id: 'men-top',
   name: 'توب رجالي',
   price: 300,
-  colors: ['أبيض'],
+  colors: ['أبيض', 'أسود'],
   sizes: ['M', 'L', 'XL', 'XXL']
 };
 
@@ -226,6 +226,7 @@ function selectColor(color, btn) {
   document.querySelectorAll('#colorOptions .variant-btn').forEach(b => b.classList.remove('selected'));
   btn.classList.add('selected');
   selectedColor = color;
+  document.getElementById('mainImg').src = color === 'أسود' ? 'images/web/men-top-product-black.webp' : 'images/web/men-top-product.webp';
 }
 
 function selectSize(size, btn) {
