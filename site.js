@@ -73,7 +73,33 @@
     document.body.appendChild(a);
   }
 
-  function init() { injectCart(); injectWhatsApp(); }
+  /* ---- New Year campaign ---- */
+  function injectNewYearCampaign() {
+    if (document.querySelector('.new-year-banner')) return;
+    var bar = document.createElement('div');
+    bar.className = 'new-year-banner';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'عرض رأس السنة');
+    bar.innerHTML = '<span class="snow" aria-hidden="true">❄</span><span>عرض رأس السنة — خصم 50% على كل المنتجات</span><span class="sale-mark">-50%</span><span class="snow" aria-hidden="true">✦</span>';
+    var header = document.querySelector('header');
+    if (header) header.insertAdjacentElement('afterend', bar);
+    else document.body.prepend(bar);
+
+    var corner = document.createElement('div');
+    corner.className = 'festive-corner';
+    corner.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(corner);
+
+    var hero = document.querySelector('.dual-hero, .page-hero, .product-view, .order-page');
+    if (hero && !document.querySelector('.sale-callout')) {
+      var callout = document.createElement('div');
+      callout.className = 'sale-callout';
+      callout.textContent = '🎄 أسعار رأس السنة الجديدة بعد خصم 50% — العرض لفترة محدودة';
+      hero.insertAdjacentElement('afterend', callout);
+    }
+  }
+
+  function init() { injectCart(); injectWhatsApp(); injectNewYearCampaign(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

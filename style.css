@@ -735,3 +735,18 @@ footer{background:#241d26;border-color:rgba(244,201,184,.2)}
 .policy-card{background:rgba(255,255,255,.86);border:1px solid rgba(183,121,104,.22);border-radius:var(--radius);padding:26px;text-align:center;box-shadow:0 8px 24px rgba(74,42,49,.06)}
 .policy-card>span{display:block;font-size:30px;margin-bottom:10px}.policy-card h3{font-size:19px;margin-bottom:8px;color:var(--ink)}.policy-card p{font-size:14px;color:var(--ink-2)}
 @media(max-width:700px){.policy-section{padding:44px 0}.policy-grid{grid-template-columns:1fr}}
+
+/* ===== New Year 50% Sale campaign ===== */
+.sale-price{display:flex!important;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap}
+.sale-price strong{color:#a83f4b;font-size:1.08em}
+.sale-price del{color:var(--ink-2);font-size:.82em;opacity:.72}
+.new-year-banner{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;min-height:42px;padding:8px 16px;background:linear-gradient(90deg,#6f172c,#b73b4c 48%,#6f172c);color:#fff;font-size:14px;font-weight:700;text-align:center;box-shadow:0 3px 16px rgba(111,23,44,.22)}
+.new-year-banner .sale-mark{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:28px;padding:0 9px;border-radius:999px;background:#f7d27d;color:#5d1727;font-size:13px;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+.new-year-banner .snow{font-size:18px;line-height:1}
+.festive-corner{position:fixed;top:calc(78px + env(safe-area-inset-top,0px));right:14px;z-index:650;width:11px;height:11px;border-radius:50%;background:#f7d27d;box-shadow:0 0 0 5px rgba(247,210,125,.14),0 0 18px rgba(247,210,125,.9);pointer-events:none}
+.festive-corner::before,.festive-corner::after{content:"";position:absolute;top:5px;width:44px;height:1px;background:linear-gradient(90deg,rgba(247,210,125,.9),transparent)}
+.festive-corner::before{right:8px;transform:rotate(22deg);transform-origin:right}
+.festive-corner::after{left:8px;transform:rotate(-22deg);transform-origin:left}
+.sale-callout{margin:18px auto 0;max-width:720px;padding:10px 16px;border:1px solid rgba(156,92,98,.35);border-radius:999px;background:rgba(255,255,255,.7);color:#7f4650;font-weight:700;text-align:center;box-shadow:0 8px 22px rgba(74,42,49,.08)}
+@media(max-width:600px){.new-year-banner{font-size:12px;gap:6px;padding-inline:8px}.new-year-banner .snow{font-size:15px}.sale-callout{border-radius:14px;font-size:13px}.festive-corner{top:calc(70px + env(safe-area-inset-top,0px));right:8px}}
+@media(prefers-reduced-motion:reduce){.festive-corner{box-shadow:0 0 0 5px rgba(247,210,125,.14)}}
